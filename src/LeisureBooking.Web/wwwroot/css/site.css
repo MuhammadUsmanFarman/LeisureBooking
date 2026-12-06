@@ -1,0 +1,71 @@
+/* Global styles for the Riverside Leisure reception system */
+html {
+    font-size: 15px;
+    position: relative;
+    min-height: 100%;
+}
+
+body {
+    margin-bottom: 60px;
+    background: #f5f7fa;
+    color: #1f2933;
+}
+
+.app-navbar {
+    background: #0f4c5c;
+}
+
+.footer {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    line-height: 50px;
+    background: #fff;
+    font-size: 0.85rem;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.card {
+    border: none;
+    box-shadow: 0 1px 3px rgba(15, 76, 92, 0.12);
+}
+
+.stat-card .stat-value {
+    font-size: 2rem;
+    font-weight: 600;
+    color: #0f4c5c;
+}
+
+.stat-card .stat-label {
+    color: #52606d;
+    font-size: 0.9rem;
+}
+
+.day-heading {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #0f4c5c;
+    border-bottom: 2px solid #e4e7eb;
+    padding-bottom: 0.25rem;
+    margin-top: 1.25rem;
+}
+
+.btn-primary {
+    background-color: #0f4c5c;
+    border-color: #0f4c5c;
+}
+
+.btn-primary:hover {
+    background-color: #0b3945;
+    border-color: #0b3945;
+}
+
+.table td, .table th {
+    vertical-align: middle;
+}
