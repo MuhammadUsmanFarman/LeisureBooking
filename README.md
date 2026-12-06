@@ -1,6 +1,6 @@
 # Riverside Leisure – Class Booking System (MOD003263)
 
-ASP.NET Core MVC (.NET 8, C#) application with a SQLite database, built for the
+ASP.NET Core MVC (.NET 10 LTS, C#) application with a SQLite database, built for the
 MOD003263 Software Engineering case study.
 
 **Individual contribution (Muhammad Usman Farman, SID 2514545):**
@@ -12,8 +12,8 @@ MOD003263 Software Engineering case study.
 
 ## How to run
 
-1. Install the [.NET 8 SDK](https://dotnet.microsoft.com/download) or Visual Studio 2022 (17.8+).
-2. Open `LeisureBooking.sln` in Visual Studio and press **F5**, or from a terminal:
+1. Install the [.NET 10 SDK](https://dotnet.microsoft.com/download) with Visual Studio 2026 or VS Code (C# Dev Kit).
+2. Open `LeisureBooking.sln` in Visual Studio 2026 and press **F5**, or from a terminal:
 
 ```bash
 dotnet run --project src/LeisureBooking.Web
