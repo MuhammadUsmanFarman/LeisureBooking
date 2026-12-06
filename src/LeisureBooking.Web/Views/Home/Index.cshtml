@@ -1,0 +1,68 @@
+﻿@model LeisureBooking.Web.ViewModels.DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="page-header">
+    <h1 class="h3 mb-0">Reception dashboard</h1>
+    <div>
+        <a class="btn btn-primary" asp-controller="Members" asp-action="Create">Register member</a>
+        <a class="btn btn-outline-secondary" asp-controller="Bookings" asp-action="Index">Book a class</a>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card stat-card p-3">
+            <div class="stat-value">@Model.ActiveMembers</div>
+            <div class="stat-label">Active members</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card stat-card p-3">
+            <div class="stat-value">@Model.UpcomingClasses</div>
+            <div class="stat-label">Classes in the next 14 days</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card stat-card p-3">
+            <div class="stat-value">@Model.UpcomingBookings</div>
+            <div class="stat-label">Upcoming confirmed bookings</div>
+        </div>
+    </div>
+</div>
+
+<div class="card p-3">
+    <h2 class="h5">Next classes</h2>
+    @if (!Model.NextClasses.Any())
+    {
+        <p class="text-muted mb-0">No classes are scheduled.</p>
+    }
+    else
+    {
+        <table class="table mb-0">
+            <thead><tr><th>Class</th><th>When</th><th>Room</th><th>Spaces</th><th></th></tr></thead>
+            <tbody>
+                @foreach (var c in Model.NextClasses)
+                {
+                    <tr>
+                        <td>@c.Title</td>
+                        <td>@c.StartTime.ToString("ddd dd MMM, HH:mm")</td>
+                        <td>@c.Room</td>
+                        <td>
+                            @if (c.IsFull)
+                            {
+                                <span class="badge bg-danger">Full</span>
+                            }
+                            else
+                            {
+                                <span>@c.SpacesLeft of @c.Capacity</span>
+                            }
+                        </td>
+                        <td class="text-end"><a asp-controller="Bookings" asp-action="Book" asp-route-id="@c.ClassId">Open</a></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

@@ -1,0 +1,56 @@
+@model LeisureBooking.Web.ViewModels.TimetableViewModel
+@{
+    ViewData["Title"] = "Class timetable";
+}
+
+<div class="page-header">
+    <h1 class="h3 mb-0">Class timetable</h1>
+    <form method="get" asp-action="Index" class="d-flex gap-2 align-items-center">
+        <label for="days" class="text-nowrap">Show next</label>
+        <select id="days" name="days" class="form-select" onchange="this.form.submit()">
+            @foreach (int option in new[] { 7, 14, 28 })
+            {
+                <option value="@option" selected="@(option == Model.Days)">@option days</option>
+            }
+        </select>
+    </form>
+</div>
+
+@if (!Model.ClassesByDay.Any())
+{
+    <div class="card p-3">No classes are scheduled for this period.</div>
+}
+
+@foreach (var day in Model.ClassesByDay)
+{
+    <h2 class="day-heading">@day.Key.ToString("dddd d MMMM")</h2>
+    <div class="card mb-2">
+        <table class="table mb-0">
+            <thead><tr><th>Time</th><th>Class</th><th>Instructor</th><th>Room</th><th>Availability</th><th></th></tr></thead>
+            <tbody>
+                @foreach (var c in day)
+                {
+                    <tr>
+                        <td>@c.StartTime.ToString("HH:mm")&ndash;@c.EndTime.ToString("HH:mm")</td>
+                        <td>@c.Title</td>
+                        <td>@c.InstructorName</td>
+                        <td>@c.Room</td>
+                        <td>
+                            @if (c.IsFull)
+                            {
+                                <span class="badge bg-danger">Full</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-success">@c.SpacesLeft spaces left</span>
+                            }
+                        </td>
+                        <td class="text-end">
+                            <a class="btn btn-sm btn-primary" asp-action="Book" asp-route-id="@c.ClassId">Book / view</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
