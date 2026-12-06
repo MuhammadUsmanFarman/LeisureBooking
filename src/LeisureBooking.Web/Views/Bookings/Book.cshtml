@@ -31,11 +31,12 @@
             else
             {
                 <form asp-action="Book" asp-route-id="@c.ClassId" method="post">
-                    <div asp-validation-summary="All" class="text-danger mb-2"></div>
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
                     <label asp-for="MemberId" class="form-label">Member</label>
-                    <select asp-for="MemberId" asp-items="Model.Members" class="form-select mb-3">
+                    <select asp-for="MemberId" asp-items="Model.Members" class="form-select">
                         <option value="">Select a member...</option>
                     </select>
+                    <span asp-validation-for="MemberId" class="text-danger small d-block mb-3"></span>
                     <button type="submit" class="btn btn-primary">Confirm booking</button>
                 </form>
             }

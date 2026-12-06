@@ -2,7 +2,7 @@
 @model Member
 @* Shared form fields for the Create and Edit views. *@
 
-<div asp-validation-summary="All" class="text-danger mb-2"></div>
+<div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
 <input type="hidden" asp-for="MemberId" />
 
 <div class="row g-3">
