@@ -1,0 +1,70 @@
+@using LeisureBooking.Web.Models
+@model LeisureBooking.Web.ViewModels.MemberIndexViewModel
+@{
+    ViewData["Title"] = "Members";
+}
+
+<div class="page-header">
+    <h1 class="h3 mb-0">Members</h1>
+    <a class="btn btn-primary" asp-action="Create">Register member</a>
+</div>
+
+<form method="get" asp-action="Index" class="card p-3 mb-3">
+    <div class="row g-2 align-items-end">
+        <div class="col-md-5">
+            <label class="form-label" for="searchTerm">Search by name or email</label>
+            <input class="form-control" id="searchTerm" name="searchTerm" value="@Model.SearchTerm" placeholder="e.g. Khan" />
+        </div>
+        <div class="col-md-3">
+            <label class="form-label" for="membershipType">Membership type</label>
+            <select class="form-select" id="membershipType" name="membershipType"
+                    asp-items="Html.GetEnumSelectList<MembershipType>()" asp-for="MembershipType">
+                <option value="">All types</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <div class="form-check mb-2">
+                <input class="form-check-input" type="checkbox" id="includeInactive" name="includeInactive" value="true"
+                       @(Model.IncludeInactive ? "checked" : "") />
+                <label class="form-check-label" for="includeInactive">Show inactive</label>
+            </div>
+        </div>
+        <div class="col-md-2 d-grid">
+            <button type="submit" class="btn btn-outline-primary">Search</button>
+        </div>
+    </div>
+</form>
+
+<div class="card p-3">
+    <p class="text-muted small mb-2">@Model.Members.Count member(s) found</p>
+    @if (!Model.Members.Any())
+    {
+        <p class="mb-0">No members match your search.</p>
+    }
+    else
+    {
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr><th>Name</th><th>Email</th><th>Phone</th><th>Membership</th><th>Status</th><th></th></tr>
+            </thead>
+            <tbody>
+                @foreach (var m in Model.Members)
+                {
+                    <tr>
+                        <td>@m.FullName</td>
+                        <td>@m.Email</td>
+                        <td>@m.Phone</td>
+                        <td>@m.MembershipType</td>
+                        <td>
+                            <span class="badge @(m.IsActive ? "bg-success" : "bg-secondary")">@(m.IsActive ? "Active" : "Inactive")</span>
+                        </td>
+                        <td class="text-end">
+                            <a asp-action="Details" asp-route-id="@m.MemberId">View</a> |
+                            <a asp-action="Edit" asp-route-id="@m.MemberId">Edit</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

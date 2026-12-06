@@ -1,0 +1,39 @@
+@using LeisureBooking.Web.Models
+@model Member
+@* Shared form fields for the Create and Edit views. *@
+
+<div asp-validation-summary="All" class="text-danger mb-2"></div>
+<input type="hidden" asp-for="MemberId" />
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <label asp-for="FirstName" class="form-label"></label>
+        <input asp-for="FirstName" class="form-control" />
+        <span asp-validation-for="FirstName" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="LastName" class="form-label"></label>
+        <input asp-for="LastName" class="form-control" />
+        <span asp-validation-for="LastName" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="Email" class="form-label"></label>
+        <input asp-for="Email" class="form-control" />
+        <span asp-validation-for="Email" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="Phone" class="form-label"></label>
+        <input asp-for="Phone" class="form-control" placeholder="07700 900123" />
+        <span asp-validation-for="Phone" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="DateOfBirth" class="form-label"></label>
+        <input asp-for="DateOfBirth" class="form-control" />
+        <span asp-validation-for="DateOfBirth" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="MembershipType" class="form-label"></label>
+        <select asp-for="MembershipType" class="form-select" asp-items="Html.GetEnumSelectList<MembershipType>()"></select>
+        <div class="form-text">Premium members can book 14 days ahead; Standard and Concession members 7 days.</div>
+    </div>
+</div>

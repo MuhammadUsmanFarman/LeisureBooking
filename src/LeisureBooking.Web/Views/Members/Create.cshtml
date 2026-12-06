@@ -1,0 +1,20 @@
+@model LeisureBooking.Web.Models.Member
+@{
+    ViewData["Title"] = "Register member";
+}
+
+<h1 class="h3 mb-3">Register a new member</h1>
+
+<div class="card p-4">
+    <form asp-action="Create" method="post">
+        <partial name="_MemberForm" model="Model" />
+        <div class="mt-4">
+            <button type="submit" class="btn btn-primary">Register member</button>
+            <a asp-action="Index" class="btn btn-link">Cancel</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
